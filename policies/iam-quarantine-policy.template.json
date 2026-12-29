@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeSecurityGroups"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "<REGION>"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "ec2:ModifyNetworkInterfaceAttribute",
+      "Resource": [
+        "arn:aws:ec2:<REGION>:<ACCOUNT_ID>:network-interface/<LAB_ENI_ID>",
+        "arn:aws:ec2:<REGION>:<ACCOUNT_ID>:instance/<LAB_INSTANCE_ID>",
+        "arn:aws:ec2:<REGION>:<ACCOUNT_ID>:security-group/<QUARANTINE_SG_ID>",
+        "arn:aws:ec2:<REGION>:<ACCOUNT_ID>:security-group/<ORIGINAL_SG_ID>"
+      ]
+    }
+  ]
+}
