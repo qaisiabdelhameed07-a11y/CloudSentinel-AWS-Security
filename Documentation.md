@@ -10,7 +10,7 @@ Created an IAM group to manage administrative permissions.
 ### 02. Virtual Private Cloud
 Created a dedicated VPC for CloudSentinel.
 
-![VPC](screenshots/screenshots/02-VPC.png)
+![VPC](Screenshots/02-VPC.png)
 
 ### 03. Public and Private Subnets
 Separated public and private network resources.
